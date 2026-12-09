@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#2a0a16" />
+  <title>For Manu 💗</title>
+  <meta property="og:title" content="For Manu 💗" />
+  <meta property="og:description" content="Something made only for you." />
+  <meta property="og:image" content="photos/15.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hearts-bg" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <button id="music-btn" class="music-btn hidden" aria-label="Toggle music">♪</button>
+  <audio id="song" loop preload="auto"></audio>
+
+  <!-- 0 · LOCK -->
+  <section class="scene active" id="s-lock">
+    <div class="lock-card">
+      <div class="lock-icon" id="lock-icon">🔒</div>
+      <h1 class="script">For <span data-her></span></h1>
+      <p class="muted">This is locked. Only one person in the world can open it.</p>
+      <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+      <p class="lock-msg" id="lock-msg"></p>
+      <div class="keypad" id="keypad"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+  </section>
+
+  <!-- 1 · INTRO -->
+  <section class="scene" id="s-intro">
+    <div class="center">
+      <div class="halo"><img src="photos/15.jpg" alt="Us" /></div>
+      <p class="eyebrow">11 · 12</p>
+      <h1 class="script big">Happy Anniversary,<br /><span data-her></span></h1>
+      <p class="lead">I made something just for you.<br />Every little piece of it is about us.</p>
+      <button class="btn" data-next>Begin our story 💗</button>
+    </div>
+  </section>
+
+  <!-- 2 · THEN & NOW -->
+  <section class="scene" id="s-then">
+    <div class="center">
+      <p class="eyebrow">Chapter one</p>
+      <h2 class="script">Then &amp; Now</h2>
+      <div class="then-now">
+        <figure class="polaroid tilt-l reveal"><img id="then-img" alt="Then" /><figcaption>Then</figcaption></figure>
+        <div class="heart-link">💗</div>
+        <figure class="polaroid tilt-r reveal d2"><img id="now-img" alt="Now" /><figcaption>Now</figcaption></figure>
+      </div>
+      <p class="lead reveal d3" id="then-cap"></p>
+      <p class="lead reveal d4" id="now-cap"></p>
+      <button class="btn reveal d5" data-next>Keep going →</button>
+    </div>
+  </section>
+
+  <!-- 3 · COUNTER -->
+  <section class="scene" id="s-counter">
+    <div class="center">
+      <p class="eyebrow">Chapter two</p>
+      <h2 class="script">Every second with you</h2>
+      <p class="muted">We've been "us" for…</p>
+      <div class="counter">
+        <div><b id="c-days">0</b><span>days</span></div>
+        <div><b id="c-hours">0</b><span>hours</span></div>
+        <div><b id="c-mins">0</b><span>minutes</span></div>
+        <div><b id="c-secs">0</b><span>seconds</span></div>
+      </div>
+      <p class="lead">…and I'd choose you again in every single one of them.</p>
+      <p class="tiny" id="c-heartbeats"></p>
+      <button class="btn" data-next>Now, a little test 😏</button>
+    </div>
+  </section>
+
+  <!-- 4 · QUIZ -->
+  <section class="scene" id="s-quiz">
+    <div class="center card">
+      <p class="eyebrow" id="quiz-step"></p>
+      <h2 class="quiz-q" id="quiz-q"></h2>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <p class="quiz-reply" id="quiz-reply"></p>
+      <button class="btn hidden" id="quiz-next">Next →</button>
+    </div>
+  </section>
+
+  <!-- 5 · MEMORY GAME -->
+  <section class="scene" id="s-memory">
+    <div class="center">
+      <p class="eyebrow">Chapter three</p>
+      <h2 class="script">Find our pairs</h2>
+      <p class="muted">Match all our moments to unlock the next chapter</p>
+      <div class="memory" id="memory"></div>
+      <p class="tiny" id="mem-moves">Moves: 0</p>
+      <div class="mem-win hidden" id="mem-win">
+        <p class="lead">You found them all — just like you found me 💗</p>
+        <button class="btn" data-next>Our moments →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · GALLERY -->
+  <section class="scene scroll" id="s-gallery">
+    <div class="wide">
+      <p class="eyebrow">Chapter four</p>
+      <h2 class="script">Our moments</h2>
+      <p class="muted">Tap any photo 📸</p>
+      <div class="wall" id="wall"></div>
+      <button class="btn" data-next>There's more… →</button>
+    </div>
+  </section>
+
+  <!-- 7 · REASONS JAR -->
+  <section class="scene" id="s-jar">
+    <div class="center">
+      <p class="eyebrow">Chapter five</p>
+      <h2 class="script">Reasons I love you</h2>
+      <p class="muted">Tap the jar. Again. And again. 💌</p>
+      <button class="jar" id="jar" aria-label="Open a reason">
+        <span class="jar-lid"></span>
+        <span class="jar-body"><span class="jar-hearts">💗💌💖<br />💕💘💞<br />💓💗💝</span></span>
+      </button>
+      <div class="note hidden" id="note"><span id="note-n"></span><p id="note-text"></p></div>
+      <p class="tiny" id="jar-count"></p>
+      <button class="btn hidden" id="jar-next" data-next>One question… →</button>
+    </div>
+  </section>
+
+  <!-- 8 · DO YOU LOVE ME -->
+  <section class="scene" id="s-ask">
+    <div class="center">
+      <h2 class="script big">Do you love me?</h2>
+      <p class="muted" id="ask-sub">Choose carefully 🙂</p>
+      <div class="ask-btns" id="ask-area">
+        <button class="btn" id="yes-btn">Yes 💗</button>
+        <button class="btn ghost" id="no-btn">No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · LETTER -->
+  <section class="scene scroll" id="s-letter">
+    <div class="center">
+      <div class="envelope" id="envelope">
+        <div class="env-flap"></div>
+        <div class="env-seal">💗</div>
+        <p class="env-label">Tap to open</p>
+      </div>
+      <div class="letter hidden" id="letter">
+        <pre id="letter-text"></pre>
+        <p class="tiny skip" id="letter-skip">tap to show all</p>
+      </div>
+      <button class="btn hidden" id="letter-next" data-next>My promises to you →</button>
+    </div>
+  </section>
+
+  <!-- 10 · PROMISES -->
+  <section class="scene" id="s-promise">
+    <div class="center">
+      <p class="eyebrow">Chapter six</p>
+      <h2 class="script">My promises</h2>
+      <ul class="promises" id="promises"></ul>
+      <button class="btn" data-next>One last thing… 💗</button>
+    </div>
+  </section>
+
+  <!-- 11 · FINALE -->
+  <section class="scene" id="s-final">
+    <div class="center">
+      <figure class="polaroid final-photo"><img id="final-img" alt="Take my hand" /></figure>
+      <h1 class="script big">Forever starts with you,<br /><span data-her></span></h1>
+      <p class="lead">Happy anniversary, my love.<br />Here's to every year still to come. 💗</p>
+      <p class="surprise" id="surprise"></p>
+      <p class="sign">— <span data-me></span></p>
+      <button class="btn ghost small" id="replay">Watch again ↺</button>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox hidden" id="lightbox">
+    <img id="lb-img" alt="" />
+    <p id="lb-cap"></p>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
