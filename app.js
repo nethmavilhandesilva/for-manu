@@ -313,9 +313,12 @@ function runAway(e) {
   if (e) e.preventDefault();
   noTries++;
   noBtn.classList.add("run");
-  const pad = 20;
-  const maxX = window.innerWidth - noBtn.offsetWidth - pad;
-  const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+  // keep it inside the visible screen (phones hide part of it behind browser bars)
+  const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const pad = 24;
+  const maxX = Math.max(0, vw - noBtn.offsetWidth - pad * 2);
+  const maxY = Math.max(0, vh - noBtn.offsetHeight - pad * 2);
   noBtn.style.left = pad + Math.random() * maxX + "px";
   noBtn.style.top = pad + Math.random() * maxY + "px";
   noBtn.textContent = NO_TEXTS[noTries % NO_TEXTS.length];
