@@ -244,6 +244,9 @@ body {
 .final-photo img { aspect-ratio: 3/4; }
 .surprise { font-family: var(--sans); font-weight: 600; font-size: 1.1rem; color: var(--wine-1); background: var(--gold); padding: 12px 20px; border-radius: 14px; box-shadow: 0 0 30px rgba(246, 209, 163, .5); opacity: 0; }
 .scene.active .surprise { animation: rise 1s ease 2.5s forwards; }
+.forever-msg { font-family: var(--script); font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.25; color: #fff; white-space: pre-line; text-shadow: 0 0 18px rgba(255, 143, 171, .9), 0 0 40px rgba(255, 143, 171, .5); opacity: 0; margin-top: 6px; }
+.scene.active .forever-msg { animation: rise 1.4s ease 4s forwards, glow 2.4s ease-in-out 5.4s infinite; }
+@keyframes glow { 50% { text-shadow: 0 0 26px rgba(255, 143, 171, 1), 0 0 60px rgba(255, 143, 171, .7); transform: scale(1.03); } }
 .sign { font-family: var(--script); font-size: 2rem; color: var(--rose-soft); }
 
 /* ---------- phones ---------- */
@@ -279,7 +282,10 @@ body {
   .btn { padding: 12px 26px; }
   .keypad { grid-template-columns: repeat(3, 62px); gap: 10px; }
   .keypad button { width: 62px; height: 62px; }
-  .final-photo { width: 170px; }
+  .final-photo { width: 135px; }
+  #s-final .script.big { font-size: 2.3rem; }
+  .forever-msg { font-size: 1.75rem; }
+  .surprise { padding: 10px 16px; font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

@@ -148,5 +148,8 @@ Nethma 💗`,
   // ---------- Finale ----------
   finalPhoto: "photos/13.jpg",
   // ✏️ The real-life surprise! e.g. "Now look under your pillow 💌" or "Turn around 🌹"
-  finalSurprise: "Now close your phone and look up — I'm right here 🌹"
+  finalSurprise: "Now close your phone and look up — I'm right here 🌹",
+
+  // The very last words on the site
+  foreverMessage: "I love you more and more with every passing day,\nmage chooty doni 💗"
 };

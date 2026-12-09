@@ -400,6 +400,7 @@ CONFIG.promises.forEach((p, i) => {
    ============================================================ */
 $("#final-img").src = CONFIG.finalPhoto;
 $("#surprise").textContent = CONFIG.finalSurprise;
+$("#forever-msg").textContent = CONFIG.foreverMessage;
 let finaleTimer = null;
 $("#replay").addEventListener("click", () => {
   clearInterval(finaleTimer);
